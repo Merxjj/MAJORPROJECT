@@ -20,6 +20,7 @@ const ExpressError = require("./utils/ExpressError.js");
 const listingRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/reviews.js");
 const userRouter = require("./routes/user.js");
+const bookingRouter = require("./routes/bookings.js");
 const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const MongoStore = require("connect-mongo").MongoStore || require("connect-mongo");
@@ -107,6 +108,7 @@ app.use((req,res,next)=>{
 app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewsRouter);
 app.use("/",userRouter);
+app.use("/",bookingRouter);
 
 app.all("/{*splat}", (req, res, next) => {
     next(new ExpressError(404, "Page not Found"));  
