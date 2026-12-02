@@ -1,12 +1,12 @@
 <% layout('/layouts/boilerplate') %>
 
 <div class="row">
-    <div class="col-8 offset-3">
+    <div class="col-12 col-md-8 offset-md-3">
         <h3 class="mt-3"><%= listing.title %></h3>
     </div>
 
     <!-- Listing Details -->
-    <div class="card col-6 offset-3 show-card listing-card">
+    <div class="card col-12 col-md-6 offset-md-3 show-card listing-card">
         <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing image">
         <div class="card-body">
             <p class="card-text">Owned by <i><%= listing.owner ? listing.owner.username : "Wanderlust Host" %></i></p>
@@ -19,7 +19,7 @@
 
     <!-- Edit and Delete Listing: Only for Owner -->
     <% if (currentUser && listing.owner && currentUser._id.equals(listing.owner._id)) { %>
-        <div class="col-8 offset-3 mt-3">
+        <div class="col-12 col-md-8 offset-md-3 mt-3">
             <div class="btns d-flex gap-2">
                 <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn">Edit</a>
                 <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
@@ -30,7 +30,7 @@
     <% } %>
 
     <!-- Instant Booking Section -->
-    <div class="col-8 offset-3 mt-3">
+    <div class="col-12 col-md-8 offset-md-3 mt-3">
         <hr>
         <h4>Book This Property</h4>
         <% if (currentUser && listing.owner && currentUser._id.equals(listing.owner._id)) { %>
@@ -90,7 +90,7 @@
         <% } %>
     </div>
 
-    <div class="col-8 offset-3">
+    <div class="col-12 col-md-8 offset-md-3">
         <hr>
 
         <!-- Review Form -->
@@ -131,7 +131,7 @@
         <p><b>All Reviews</b></p>
         <div class="row">
             <% for (let review of listing.reviews) { %>
-                <div class="card col-5 ms-3 mb-3">
+                <div class="card col-12 col-md-5 ms-md-3 mb-3">
                     <div class="card-body">
                         <!-- Review Author -->
                         <h5 class="card-title"><%= review.author ? review.author.username : "Former User" %></h5>
